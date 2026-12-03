@@ -1,0 +1,55 @@
+/* Commissioning tab of the Matter / Thread workspace. Uses the app theme tokens from style.css. */
+#commissioningPanel section{padding:18px 20px}
+#commissioningPanel .commissioning-question{margin:-4px 0 14px;color:var(--app-secondary);font-size:14px}
+#commissioningPanel .commissioning-notice{color:var(--app-warning);white-space:pre-wrap;overflow-wrap:anywhere}
+#commissioningPanel .commissioning-status{margin:12px 0 8px;font-size:14px;font-variant-numeric:tabular-nums}
+#commissioningPanel .commissioning-note,#commissioningPanel .commissioning-empty{color:var(--app-secondary);font-size:13px;margin:6px 0 0}
+#commissioningPanel .commissioning-result{font-size:14px;overflow-wrap:anywhere}
+#commissioningPanel :is(.commissioning-notice,.commissioning-result,.commissioning-status,.commissioning-note):empty{display:none}
+#commissioningPanel .commissioning-primary{background:var(--app-selected);border-color:var(--app-primary)}
+#commissioningPanel .commissioning-stop:enabled{color:var(--app-error)}
+#commissioningPanel :is(button,.help-action)[hidden]{display:none}
+
+/* Matter Server readiness: icon and label, never color alone. */
+#commissioningPanel .commissioning-readiness{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:14px}
+#commissioningPanel .commissioning-ready-item{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+#commissioningPanel .commissioning-ready-item small{color:var(--app-secondary);font-size:13px}
+#commissioningPanel .commissioning-link{min-height:32px;padding:4px 10px;font-size:13px}
+#commissioningPanel .commissioning-badge{display:inline-flex;align-items:baseline;gap:2px}
+#commissioningPanel .commissioning-icon{display:inline-block;width:1.3em;text-align:center;font-weight:500}
+#commissioningPanel .commissioning-badge.yes .commissioning-icon{color:var(--success-color,#66bb6a)}
+#commissioningPanel .commissioning-badge.no .commissioning-icon{color:var(--app-error)}
+#commissioningPanel .commissioning-badge:is(.note,.maybe) .commissioning-icon{color:var(--app-warning)}
+#commissioningPanel .commissioning-badge:is(.wait,.run) .commissioning-icon{color:var(--app-secondary)}
+#commissioningPanel .commissioning-badge.run{color:var(--app-primary)}
+
+#commissioningPanel .commissioning-form textarea{width:100%;box-sizing:border-box;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;min-height:120px}
+#commissioningPanel .commissioning-options{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-top:12px}
+#commissioningPanel .commissioning-options>.help-field{flex:0 1 330px}
+#commissioningPanel .commissioning-check{display:flex;align-items:center;gap:6px;min-height:44px}
+#commissioningPanel .commissioning-check label{flex-direction:row;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+#commissioningPanel .commissioning-check input{margin:0;width:18px;height:18px}
+#commissioningPanel .commissioning-actions{margin:14px 0 0;flex-wrap:wrap}
+#commissioningPanel .commissioning-tips{margin-top:14px;font-size:13px;color:var(--app-secondary)}
+#commissioningPanel .commissioning-tips summary{color:var(--app-text);font-size:14px}
+#commissioningPanel .commissioning-tips li+li{margin-top:4px}
+
+#commissioningPanel .commissioning-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+#commissioningPanel .commissioning-toolbar .actions{margin:0}
+#commissioningPanel .commissioning-table{min-width:640px}
+#commissioningPanel .commissioning-table td,#commissioningPanel .commissioning-table th{padding:7px 8px;font-size:14px;vertical-align:top}
+#commissioningPanel .commissioning-table td small{display:block;font-size:12px;color:var(--app-secondary);margin-top:2px}
+#commissioningPanel .commissioning-error{color:var(--app-error);overflow-wrap:anywhere}
+#commissioningPanel .commissioning-warning{color:var(--app-warning)}
+#commissioningPanel .commissioning-devices{min-width:0}
+#commissioningPanel .commissioning-row-actions{text-align:right;white-space:nowrap}
+#commissioningPanel .commissioning-row-actions button{min-height:36px;padding:4px 12px;margin-left:6px}
+#commissioningPanel .commissioning-confirm{font-size:13px;white-space:normal;display:inline-block;max-width:260px;vertical-align:middle;text-align:left}
+
+@media(max-width:600px){
+ #commissioningPanel section{padding:14px}
+ #commissioningPanel .commissioning-toolbar{grid-template-columns:minmax(0,1fr)}
+ #commissioningPanel .commissioning-options>.help-field{flex:1 1 100%}
+ #commissioningPanel .commissioning-row-actions{white-space:normal}
+ #commissioningPanel .commissioning-row-actions button{margin:4px 0 0 6px}
+}

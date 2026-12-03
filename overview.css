@@ -1,0 +1,75 @@
+/* Overview tab of the Matter / Thread workspace. Uses the app theme tokens from style.css. */
+#overviewPanel section{padding:18px 20px}
+#overviewPanel h3{font-size:16px;font-weight:500;margin:0}
+#overviewPanel .help-heading:has(>h3){margin:22px 0 10px}
+#overviewPanel .overview-question{margin:-4px 0 14px;color:var(--app-secondary);font-size:14px}
+#overviewPanel .overview-notice{color:var(--app-warning);white-space:pre-wrap;overflow-wrap:anywhere}
+#overviewPanel .overview-notice:empty,#overviewPanel .overview-status:empty,#overviewPanel .overview-note:empty,#overviewPanel .overview-empty:empty{display:none}
+#overviewPanel .overview-status{margin:10px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+#overviewPanel .overview-note,#overviewPanel .overview-empty{color:var(--app-secondary);font-size:13px;margin:10px 0}
+#overviewPanel .overview-primary{background:var(--app-selected);border-color:var(--app-primary)}
+#overviewPanel .overview-stop:enabled{color:var(--app-error)}
+#overviewPanel input:invalid{border-color:var(--app-error)}
+
+/* Device toolbar and compact forms: inputs and buttons on one row when there is room. */
+#overviewPanel .overview-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+#overviewPanel .overview-toolbar .actions,#overviewPanel .overview-actions{margin:0}
+#overviewPanel .overview-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+#overviewPanel .overview-form>.help-field{flex:0 1 150px}
+#overviewPanel .overview-actions{flex:1 1 auto;flex-wrap:wrap}
+#overviewPanel .overview-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;margin-top:14px}
+#overviewPanel .overview-runs{margin:0;border:1px solid var(--app-border);border-radius:6px;padding:10px 12px;align-self:end}
+#overviewPanel .overview-run-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:220px;overflow:auto}
+#overviewPanel .overview-run-list label{flex-direction:row;align-items:center;gap:8px;font-size:13px}
+#overviewPanel .overview-run-list input{margin:0;flex:0 0 auto}
+
+/* Small multiples: one measure per chart, distance on the x axis. */
+#overviewPanel .overview-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:16px 0 8px}
+#overviewPanel .overview-chart{margin:0;min-width:0}
+#overviewPanel .overview-chart figcaption{font-size:14px;margin-bottom:4px}
+#overviewPanel .overview-chart-unit{color:var(--app-secondary)}
+#overviewPanel .overview-chart svg{display:block;width:100%;height:auto;overflow:visible}
+#overviewPanel .overview-chart .grid{stroke:var(--app-border);stroke-width:1}
+#overviewPanel .overview-chart .axis{fill:var(--app-secondary);font:11px var(--app-font)}
+#overviewPanel .overview-chart .series{fill:none;stroke:var(--app-primary);stroke-width:2;stroke-linejoin:round}
+#overviewPanel .overview-chart .whisker{stroke:var(--app-primary);stroke-width:1.5;stroke-opacity:.55;stroke-linecap:round}
+#overviewPanel .overview-chart .dot{fill:var(--app-primary);stroke:var(--app-surface);stroke-width:2}
+#overviewPanel .overview-chart .hit{fill:transparent;cursor:pointer}
+#overviewPanel .overview-chart .hit:focus-visible{outline:none;stroke:var(--app-text);stroke-width:2;fill:transparent}
+
+/* Time subplots stay stacked with identical plot margins and time ticks. */
+#overviewPanel .overview-timeline{grid-template-columns:minmax(0,1fr);gap:14px}
+#overviewPanel .overview-timeline .overview-chart svg{height:190px}
+@media(max-width:600px){
+ #overviewPanel .overview-timeline{overflow-x:auto}
+ #overviewPanel .overview-timeline .overview-chart{min-width:650px}
+}
+
+/* Compact tables. */
+#overviewPanel .overview-table td,#overviewPanel .overview-table th{padding:7px 8px;font-size:14px;vertical-align:top}
+#overviewPanel .overview-table td small{display:block;font-size:12px;margin-top:2px}
+#overviewPanel .overview-table{min-width:720px}  /* Narrow screens scroll the table instead of breaking words. */
+#overviewPanel .overview-catalog td{max-width:420px;overflow-wrap:break-word}
+#overviewPanel .overview-attributes{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5}
+#overviewPanel .overview-attribute-name{color:var(--app-secondary)}
+#overviewPanel .overview-group{border:1px solid var(--app-border);border-radius:8px;margin:10px 0}
+#overviewPanel .overview-group>summary{padding:10px 14px;color:var(--app-text)}
+#overviewPanel .overview-group>.table-scroll{padding:0 10px 10px}
+
+/* Ways to access data. The status always has an icon and a label, never color alone. */
+#overviewPanel .overview-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+#overviewPanel .overview-tile{border:1px solid var(--app-border);border-radius:8px;padding:12px 14px;min-width:0}
+#overviewPanel .overview-tile-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#overviewPanel .overview-badge{margin:6px 0;font-weight:500}
+#overviewPanel .overview-icon{display:inline-block;width:1.2em;text-align:center}
+#overviewPanel .overview-badge.yes .overview-icon{color:var(--success-color,#66bb6a)}
+#overviewPanel .overview-badge:is(.maybe,.note) .overview-icon{color:var(--app-warning)}
+#overviewPanel .overview-badge.no .overview-icon{color:var(--app-secondary)}
+#overviewPanel .overview-tile-line{margin:4px 0 0;font-size:13px;color:var(--app-secondary);overflow-wrap:anywhere}
+.overview-tooltip{position:fixed}
+
+@media(max-width:600px){
+ #overviewPanel section{padding:14px}
+ #overviewPanel .overview-toolbar,#overviewPanel .overview-filters{grid-template-columns:minmax(0,1fr)}
+ #overviewPanel .overview-form>.help-field{flex:1 1 120px}
+}

@@ -1,0 +1,7 @@
+HNL application icon
+Generated with the built-in image_gen tool.
+Master: hnl-icon-master.png
+Mechanical size exports: icon.png (128x128), logo.png (256x256), favicon.png (48x48).
+
+Final prompt:
+Use case: logo-brand. Asset type: square application icon for a Home Assistant Matter/Thread connectivity test bench. Create one bold, polished, striking HNL monogram badge, designed to remain clearly legible at 48px and 128px. Text verbatim: "HNL" — exactly three uppercase Latin letters, H then N then L, one horizontal line, large and unmistakable. Oversized custom geometric lettering with strong strokes and subtle angular cuts, occupying about 78 percent of the square width. Cyan #00BCD4 highlights with a restrained turquoise edge gradient on a deep neutral charcoal #1C1C1C background. Sophisticated technical/network-lab aesthetic: one minimal circuit trace or tiny connected-node accent integrated around the monogram, a fine cyan rounded-square perimeter with generous padding. Crisp clean edges, strong contrast, flat front-facing composition with very subtle depth, no photographic objects. The letters are the hero; avoid excessive glow, busy circuitry, tiny details, additional text, slogans, watermarks or mockup presentation. Full square icon artwork only, centered, no exterior margins.

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connectivity Test Bench</title>
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="access.js" defer></script>
+<script src="help.js" defer></script>
+<script src="app.js" defer></script>
+<link rel="stylesheet" href="framework.css">
+<script src="framework_charts.js" defer></script>
+<script src="framework.js" defer></script>
+<link rel="stylesheet" href="overview.css">
+<script src="overview.js" defer></script>
+<link rel="stylesheet" href="thread_map.css">
+<script src="thread_map.js" defer></script>
+<link rel="stylesheet" href="battery.css">
+<script src="battery.js" defer></script>
+<link rel="stylesheet" href="commissioning.css">
+<script src="commissioning.js" defer></script>
+<link rel="stylesheet" href="protocols.css">
+<script src="protocols.js" defer></script>
+</head>
+<body>
+<main>
+<header class="app-header"><img class="app-icon" src="logo.png" alt="HNL" width="64" height="64"><div><h1>Connectivity Test Bench</h1><small>by Wesley Costa · Last update: <time datetime="2026-12-03">03 Dec 2026</time> · v0.0.1</small></div></header>
+<nav class="tabs" role="tablist" aria-label="Tools">
+ <button id="overviewTab" role="tab" aria-selected="true" aria-controls="overviewPanel">Connectivity &amp; data access</button>
+ <button id="networkMapTab" role="tab" aria-selected="false" aria-controls="networkMapPanel" tabindex="-1">Network map</button>
+ <button id="batteryTab" role="tab" aria-selected="false" aria-controls="batteryPanel" tabindex="-1">Battery</button>
+ <button id="experimentTab" role="tab" aria-selected="false" aria-controls="experimentPanel" tabindex="-1">Connectivity experiments</button>
+ <button id="commandsTab" role="tab" aria-selected="false" aria-controls="commandsPanel" tabindex="-1">Device commands</button>
+ <button id="commissioningTab" role="tab" aria-selected="false" aria-controls="commissioningPanel" tabindex="-1">Commissioning</button>
+</nav>
+<div id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab"></div>
+<div id="networkMapPanel" role="tabpanel" aria-labelledby="networkMapTab" hidden></div>
+<div id="batteryPanel" role="tabpanel" aria-labelledby="batteryTab" hidden></div>
+<div id="experimentPanel" role="tabpanel" aria-labelledby="experimentTab" hidden>
+<section>
+<h2>Experiment configuration</h2>
+<div class="grid">
+ <label class="device-picker">Device<select id="device" aria-describedby="deviceNote"></select></label>
+ <label>Stop condition<select id="limitKind"><option value="time" selected>Run duration</option><option value="reads">Number of reads</option></select></label>
+ <label id="timeLimitField">Duration (minutes)<input id="durationMinutes" type="number" min="0.01" max="1440" step="0.1" value="5"></label>
+ <label id="readLimitField" hidden>Number of reads<input id="count" type="number" min="1" max="10000" value="60"></label>
+ <label>Distance (m)<input id="distance" type="number" min="0" value="1"></label>
+ <label>Environment<input id="environment" value="Line of sight"></label>
+ <label>Interval (s)<input id="interval" type="number" min="0.5" max="3600" step="0.5" value="1"></label>
+ <label>Read timeout (s)<input id="timeout" type="number" min="2" max="120" value="15"></label>
+</div>
+<p><small id="limitHelp">The experiment stops when the selected duration is reached. The number of reads depends on the interval and how long each read takes.</small></p>
+<div id="deviceInfo" class="device-info" hidden>
+ <h3>Selected device identification</h3><dl id="deviceDetails" class="device-details"></dl>
+ <p><a id="haDevice" target="_blank" rel="noopener" hidden>Open device in Home Assistant</a></p>
+ <p><small id="deviceNote"></small></p>
+</div>
+<div class="actions"><button id="refresh">Refresh devices</button><button id="start">Start experiment</button><button id="stop">Stop experiment</button></div>
+<p id="experimentProgress" role="status"></p><p id="message" role="status"></p>
+<div class="exports">
+ <div class="field-heading"><label for="sessions">Saved runs for export</label><button class="info-button" data-help="sessionHelp" aria-label="What are saved runs?" aria-expanded="false" aria-controls="sessionHelp">i</button></div>
+ <p id="sessionHelp" class="help-text" hidden>Each item is a saved experiment, identified by date, time, and device. The hexadecimal code shown in earlier versions was its internal ID. This selector chooses which run to export as CSV; the graphs show the current run.</p>
+ <div class="actions"><select id="sessions" aria-label="Saved run to export"></select><button id="export">Download results CSV</button><button id="sleepExport">Download sleep events CSV</button><button id="deleteSession">Delete saved run</button></div>
+</div>
+</section>
+<section>
+<h2>Sleep management</h2>
+<div class="grid">
+ <label>Operating mode<select id="mode"><option value="idle">Idle (no reads)</option><option value="polling" selected>Continuous polling</option><option value="extended">Extended active window</option></select></label>
+ <label>Requested active window (s)<input id="duration" type="number" min="1" max="300" value="60"></label>
+ <label>Renew active window<input id="renew" type="checkbox"></label>
+</div>
+<div class="actions"><button id="check">Verify command compatibility</button></div>
+<p id="icd"></p>
+<div class="grid"><div>Promised duration<div class="metric" id="promised">—</div></div><div>Active window remaining<div class="metric" id="remaining">—</div></div></div>
+<p id="sleepError" role="status"></p>
+<small>The active window is a request to the device, separate from the total experiment duration. It does not guarantee a continuously enabled receiver. Compatibility checks also generate traffic.</small>
+</section>
+<section>
+<div class="grid">
+ <div>State<div class="metric" id="running">—</div></div><div>Completed reads<div class="metric" id="total">0</div></div>
+ <div>Success rate<div class="metric" id="success">—</div></div><div>Last successful read duration<div class="metric" id="latency">—</div></div>
+ <div>Elapsed time<div class="metric" id="experimentElapsed">—</div></div><div id="remainingMetric">Time remaining<div class="metric" id="experimentRemaining">—</div></div>
+</div>
+</section>
+<section>
+<h2>Thread neighbor measurements</h2>
+<div class="field-heading"><label for="neighbor">Thread neighbor</label><button class="info-button" data-help="neighborHelp" aria-label="What is a Thread neighbor?" aria-expanded="false" aria-controls="neighborHelp">i</button></div>
+<select id="neighbor" aria-describedby="neighborHelp"></select>
+<p id="neighborHelp" class="help-text" hidden>A neighbor is another Thread radio with which the device exchanges messages directly, such as a mesh router or repeater. Its 64-bit address distinguishes that neighbor; it is not the sensor’s Matter ID and does not necessarily identify the ZBT-2. RSSI and LQI are measured by the selected device when receiving messages from that neighbor. Changing this selection changes the link shown in the graphs, not the device being tested.</p>
+<p><small id="graphHelp">All points from the current run. Automatic vertical scales. Hover or tap for exact values; use the arrow keys when a graph is focused. Failed reads and missing measurements appear as gaps.</small></p>
+<h2>Last RSSI (dBm)</h2><canvas id="rssi"></canvas>
+<h2>Thread link quality (0-3)</h2><canvas id="lqi"></canvas>
+<h2>Successful read duration (ms)</h2><canvas id="rtt"></canvas>
+</section>
+<section>
+<h2>Neighbors in the latest successful read</h2>
+<div class="table-scroll"><table><thead><tr><th>Thread neighbor</th><th>Last RSSI</th><th>Average RSSI</th><th>Thread quality (0-3)</th><th>Age (s)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="error"></p>
+</section>
+</div>
+<div id="commissioningPanel" role="tabpanel" aria-labelledby="commissioningTab" hidden></div>
+<div id="commandsPanel" role="tabpanel" aria-labelledby="commandsTab" hidden>
+<section>
+<h2>Device commands</h2>
+<p><small>Choose a device, endpoint, and command. Commands are sent individually, only when you click “Send command”. No automatic sequence is executed.</small></p>
+<label>Device<select id="commandDevice"></select></label>
+<div class="actions"><button id="loadCommands">Refresh cached catalog</button><button id="verifyCommands">Query device commands</button></div>
+<p id="commandStatus" role="status"></p><p id="commandExperimentNote"></p>
+<div class="grid">
+ <label class="device-picker">Endpoint / cluster<select id="commandCluster"></select></label>
+ <label class="device-picker">Command<select id="commandName"></select></label>
+ <label id="manualCommandField" class="device-picker" hidden>Exact Matter Server command name<input id="manualCommandName" placeholder="Command name" autocomplete="off"></label>
+</div>
+<p id="commandSupport"></p><p id="commandImpact" class="help-text" hidden></p>
+<details><summary>Responses generated by the device</summary><p><small>These are response messages to the controller, not commands that can be sent to the device.</small></p><pre id="commandResponses"></pre></details>
+</section>
+<section>
+<h2>Parameters</h2>
+<label>Parameter editor<select id="payloadMode"><option value="form">Form</option><option value="json">Advanced JSON</option></select></label>
+<div id="commandFields" class="grid parameter-fields"></div>
+<div id="jsonPayloadField" hidden><label>Command JSON object<textarea id="commandPayloadJson" rows="8" spellcheck="false">{}</textarea></label><small>Use decimal strings for 64-bit integers and base64 for binary data. Objects and lists follow the schema below.</small></div>
+<details><summary>Full parameter schema</summary><pre id="commandSchema"></pre></details>
+<div class="grid parameter-fields">
+ <label>Command timeout (s)<input id="commandTimeout" type="number" min="2" max="120" value="15"></label>
+ <label>Timed invoke (ms, optional)<input id="commandTimed" type="number" min="1" max="65535" placeholder="Automatic when required"></label>
+</div>
+<div class="actions"><button id="previewCommand">Preview request</button><button id="sendCommand">Send command</button></div>
+<p id="commandMessage" role="status"></p><pre id="commandRequest" hidden></pre>
+</section>
+<section><h2>Command result</h2><p id="commandResultMeta"></p><pre id="commandResult">No commands have been sent on this page.</pre><details><summary>Page history</summary><div id="commandHistory"></div></details></section>
+</div>
+</main>
+<div id="plotTooltip" class="plot-tooltip" role="status" hidden></div>
+</body>
+</html>

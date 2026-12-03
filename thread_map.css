@@ -1,0 +1,70 @@
+﻿#networkMapPanel section{padding:18px 20px}
+#networkMapPanel h3{margin:0 0 8px;font-size:16px;font-weight:500}
+#networkMapPanel .map-intro,#networkMapPanel .map-note{color:var(--app-secondary);font-size:13px}
+#networkMapPanel .map-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+#networkMapPanel .map-toolbar>label:first-child{flex:1;min-width:190px}
+#networkMapPanel .map-live{flex-direction:row;align-items:center;gap:8px;min-height:42px}
+#networkMapPanel .map-live input{width:20px;height:20px;margin:0}
+#networkMapPanel .map-status{font-size:13px;overflow-wrap:anywhere}
+#networkMapPanel .map-error{color:var(--app-error)}
+#networkMapPanel .map-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+#networkMapPanel .map-summary>div{border:1px solid var(--app-border);border-radius:8px;padding:12px;display:flex;flex-direction:column}
+#networkMapPanel .map-summary strong{font-size:24px;font-weight:500}
+#networkMapPanel .map-summary span{font-size:12px;color:var(--app-secondary)}
+#networkMapPanel .map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--app-secondary)}
+#networkMapPanel .map-legend>span{display:inline-flex;align-items:center;gap:6px}
+#networkMapPanel .map-key{display:inline-block;width:11px;height:11px;border:2px solid var(--app-primary);border-radius:50%}
+#networkMapPanel .map-key.router{background:var(--app-primary)}
+#networkMapPanel .map-key.unknown{border-style:dashed;border-color:var(--app-secondary)}
+#networkMapPanel .map-key.activity{box-shadow:0 0 0 3px var(--app-selected)}
+#networkMapPanel .map-key.warning{border-color:var(--app-warning);background:var(--app-warning)}
+#networkMapPanel .map-key.error{border-color:var(--app-error);background:var(--app-error)}
+#networkMapPanel .map-controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#networkMapPanel .map-controls button{font-size:13px;min-height:34px;padding:5px 10px}
+#networkMapPanel .map-canvas{border:1px solid var(--app-border);border-radius:10px;background:var(--app-background);overflow:hidden}
+#networkMapPanel .thread-map{display:block;width:100%;height:540px;touch-action:none;cursor:grab}
+#networkMapPanel .thread-map:active{cursor:grabbing}
+#networkMapPanel .map-edge-line{stroke:var(--app-primary);stroke-width:2;opacity:.5}
+#networkMapPanel .map-edge-hit{stroke:transparent;stroke-width:20}
+#networkMapPanel .map-edge.warning .map-edge-line{stroke:var(--app-warning);stroke-dasharray:6 4;opacity:.9}
+#networkMapPanel .map-node-body{fill:var(--app-surface);stroke:var(--app-primary);stroke-width:2.5}
+#networkMapPanel .map-node.router .map-node-body{fill:var(--app-selected);stroke-width:4}
+#networkMapPanel .map-node.unknown .map-node-body{stroke:var(--app-secondary);stroke-dasharray:4 3}
+#networkMapPanel .map-node.warning .map-node-body{stroke:var(--app-warning)}
+#networkMapPanel .map-node.error .map-node-body{stroke:var(--app-error)}
+#networkMapPanel .map-node-symbol{fill:var(--app-text);font:500 15px var(--app-font)}
+#networkMapPanel .map-node-label{fill:var(--app-text);font:13px var(--app-font)}
+#networkMapPanel .map-node-caption,#networkMapPanel .map-group-label{fill:var(--app-secondary);font:11px var(--app-font)}
+#networkMapPanel .map-node,#networkMapPanel .map-edge{cursor:pointer;outline:none}
+#networkMapPanel .map-node:focus-visible .map-node-body,#networkMapPanel .map-node:hover .map-node-body{stroke:var(--app-text);stroke-width:4}
+#networkMapPanel .map-edge:focus-visible .map-edge-line,#networkMapPanel .map-edge:hover .map-edge-line{stroke-width:5;opacity:1}
+#networkMapPanel .dimmed{opacity:.15}
+#networkMapPanel .map-pulse{fill:none;stroke:var(--app-primary);stroke-width:2;opacity:0}
+#networkMapPanel .map-node.active .map-pulse{animation:map-pulse 1.8s ease-out infinite}
+@keyframes map-pulse{0%{r:27;opacity:.8}100%{r:40;opacity:0}}
+#networkMapPanel .map-details{border:1px solid var(--app-border);border-radius:8px;margin-top:14px;padding:16px}
+#networkMapPanel .map-details[hidden]{display:none}
+#networkMapPanel dl,.map-tooltip dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.7fr);gap:5px 12px;font-size:12px;line-height:1.45;margin:10px 0}
+#networkMapPanel dt,.map-tooltip dt{color:var(--app-secondary)}
+#networkMapPanel dd,.map-tooltip dd{margin:0;overflow-wrap:anywhere}
+#networkMapPanel .map-detail-status,.map-tooltip .map-detail-status{color:var(--app-secondary);font-size:12px}
+#networkMapPanel .map-alert-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--app-border);border-radius:6px;margin:8px 0;font-size:13px}
+#networkMapPanel .map-alert-row button{margin-left:auto;font-size:12px;padding:4px 8px;min-height:30px}
+#networkMapPanel .map-alert-icon,#networkMapPanel .map-alert.warning,.map-tooltip .map-alert.warning{color:var(--app-warning)}
+#networkMapPanel .map-alert-row.error .map-alert-icon,#networkMapPanel .map-alert.error,.map-tooltip .map-alert.error{color:var(--app-error)}
+#networkMapPanel table td,#networkMapPanel table th{font-size:13px;padding:8px;vertical-align:top}
+#networkMapPanel table{min-width:680px}
+#networkMapPanel table button{font-size:13px;text-align:left;padding:3px 6px;min-height:30px}
+#networkMapPanel .map-recent{margin-top:14px}
+.map-tooltip{position:fixed;z-index:10000;width:min(430px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;padding:14px 16px;border:1px solid var(--app-border);border-radius:8px;background:var(--app-surface);color:var(--app-text);box-shadow:0 8px 28px #0006;pointer-events:none}
+.map-tooltip[hidden]{display:none}
+.map-tooltip h3{font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
+.map-tooltip h4{font-size:12px;margin:10px 0 5px}
+.map-tooltip small{font-size:11px;color:var(--app-secondary)}
+@media(prefers-reduced-motion:reduce){#networkMapPanel .map-node.active .map-pulse{animation:none;opacity:.6}}
+@media(max-width:600px){
+ #networkMapPanel section{padding:14px}
+ #networkMapPanel .map-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #networkMapPanel .thread-map{height:400px}
+ #networkMapPanel dl{grid-template-columns:minmax(100px,1fr) minmax(0,1.5fr)}
+}

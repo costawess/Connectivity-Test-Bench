@@ -1,0 +1,62 @@
+/* Shown only with direct browser access. */
+.app-header .sign-out{margin-left:auto}
+@media(max-width:600px){.app-header{flex-wrap:wrap}.app-header>div{flex:1}.app-header .sign-out{flex-basis:100%;margin:0}}
+
+/* Protocol selector. It is a level above the existing tabs, so it has a different appearance. */
+.protocol-selector{margin:20px 0 4px}
+.protocol-tabs{display:flex;gap:6px;min-width:0;overflow-x:auto;padding:4px;background:var(--app-surface);border:1px solid var(--app-border);border-radius:var(--ha-card-border-radius,12px)}
+.protocol-tabs button{flex:1 0 auto;border:1px solid transparent;border-radius:8px;color:var(--app-secondary);white-space:nowrap}
+.protocol-tabs button[aria-selected=true]{color:var(--app-primary);background:var(--app-selected);border-color:var(--app-primary)}
+.protocol-tabs button:focus-visible{outline-offset:-3px}
+.protocol-tabs .active-experiment::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--success-color,#66bb6a)}
+.protocol-selector+div>.help-navigation>.tabs,.protocol-workspace>.help-navigation>.tabs{margin-top:8px}
+
+.protocol-workspace .protocol-section{border:1px solid var(--app-border);border-radius:8px;margin:12px 0}
+.protocol-workspace .protocol-section>summary{padding:14px 16px;color:var(--app-text);font-size:16px}
+.protocol-workspace .protocol-section-body{padding:0 16px 16px;min-width:0}
+.protocol-workspace .section-info{display:flex;justify-content:flex-end;margin-bottom:8px}
+.protocol-workspace .protocol-configuration>summary{font-size:20px;color:var(--app-text)}
+.protocol-workspace .compact-summary{font-size:13px;font-weight:400;color:var(--app-secondary);margin:8px 0 0;overflow-wrap:anywhere}
+.protocol-workspace .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:16px 0}
+.protocol-workspace .metric-checklist,.protocol-workspace .device-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:14px 0}
+.protocol-workspace .device-checklist{max-height:640px;overflow:auto}
+.protocol-workspace :is(.metric-checklist,.device-checklist)>.help-field{border:1px solid var(--app-border);border-radius:6px;padding:12px}
+.protocol-workspace :is(.metric-checklist,.device-checklist)>.help-field:has(input:checked){border-color:var(--app-primary);background:var(--app-selected)}
+.protocol-workspace :is(.field-heading>label,.help-field>small){overflow-wrap:anywhere}
+.protocol-workspace .protocol-notice{color:var(--app-warning);white-space:pre-wrap;overflow-wrap:anywhere}
+.protocol-workspace .protocol-notice:empty{display:none}
+.protocol-workspace .primary-action{background:var(--app-selected);border-color:var(--app-primary)}
+.protocol-workspace :is(input,textarea):invalid{border-color:var(--app-error)}
+.protocol-workspace textarea:disabled{opacity:.45}
+.protocol-workspace h3{font-size:16px;font-weight:500;margin:18px 0 10px}
+.protocol-workspace .help-heading>h3{margin:0}
+.protocol-workspace .help-heading:has(>h3){margin-top:18px}
+.protocol-workspace th .info-button{margin-left:8px}
+.protocol-workspace tbody th{min-width:180px}
+.protocol-workspace td{max-width:320px;overflow-wrap:anywhere;vertical-align:top}
+.protocol-workspace td small{display:block;line-height:1.5;margin-top:6px}
+
+.protocol-workspace .chart-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}
+.protocol-workspace .chart-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.protocol-workspace .chart-tools button:not(.info-button){font-size:12px;padding:6px 10px;min-height:32px}
+.protocol-workspace .timeline-track{display:flex;min-width:0;gap:1px;max-height:90px;overflow:hidden}
+.protocol-workspace .timeline-track button{min-width:3px;flex:1;min-height:26px;padding:0;border:0;border-radius:0}
+.protocol-workspace .timeline-track .ok{background:#388e3c}
+.protocol-workspace .timeline-track .failed{background:#f9a825}
+.protocol-workspace .timeline-track .outage{background:#d32f2f}
+
+.protocol-map,.protocol-spectrum{display:block;width:100%;margin:12px 0}
+.protocol-map{max-height:640px}
+.protocol-map line{stroke:var(--app-primary);stroke-width:1.5}
+.protocol-map circle{fill:var(--app-primary)}
+.protocol-map text,.protocol-spectrum text{fill:var(--app-text);font:12px var(--app-font)}
+.protocol-spectrum line{stroke:var(--app-border)}
+.protocol-spectrum .mesh{fill:var(--success-color,#66bb6a)}
+.protocol-spectrum .wifi{fill:var(--app-warning);fill-opacity:.7}
+.protocol-spectrum .ble{fill:var(--app-primary)}
+
+@media(max-width:600px){
+ .protocol-workspace .protocol-section-body{padding:0 10px 12px}
+ .protocol-workspace .protocol-section>summary{padding:12px 10px}
+ .protocol-workspace .help-action{flex-wrap:nowrap}
+}
